@@ -1,0 +1,161 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <h2 class="ganii">Employee Leave Application Form</h2>
+                <div class="card-body">
+                    <form #EmpForm="ngForm" (ngSubmit)="onSubEmp(EmpForm)">
+
+                        <div class="form-group">
+                            <label for="empName"><b>EmployeeName</b></label>
+                            <input type="text"
+                            required
+                            ngModel
+                            #empName="ngModel"
+                            class="form-control"
+                            minlength="15"
+                            name="empName"
+                            >
+                            <strong class="text-danger"
+                            *ngIf="empName.invalid && empName.touched"
+                            >
+                            <span *ngIf="empName.errors?.['required']">
+                                Employee Name is Required field..
+                                </span>
+                            </strong>
+
+                            <strong class="text-danger" 
+                            *ngIf="empName.dirty && empName.hasError('minlength')"
+                            > minLength is Required must be 15 words
+                            </strong>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><b>Employee</b></label>
+                            <input 
+                            type="text"
+                            required
+                            ngModel
+                            #EmpId="ngModel"
+                            name="EmpId"
+                            class="form-control"
+                            pattern="^[0-9]{4}$"
+                            >
+                            <strong class="text-danger"
+                            *ngIf="EmpId.invalid && EmpId.touched"
+                            >
+                            <span *ngIf="EmpId.errors?.['required']">
+                                EmpId is required feild..
+                            </span>
+                            </strong>
+
+                            <strong class="text-danger"
+                            *ngIf="EmpId.dirty && EmpId.hasError('pattern')"
+                            >
+                           Pattren is required feild..
+
+                            </strong>
+                        </div>
+
+                    <div class="form-group">
+                        <label for="Leave Type"><b>LeaveType</b></label>
+
+                        <select 
+                        name="LeaveType"
+                        required
+                        ngModel
+                        #LeaveType="ngModel"
+                        class="form-control"
+
+                        >
+                        <option value="">Select Leave Type</option>
+                        <option>Casual Leave</option>
+                        <option>Sick Leave</option>
+                        <option>Annual Leave</option>
+                        <option>Emergency Leave</option>
+
+                        </select>
+
+                        <strong class="text-danger"
+                        *ngIf="LeaveType.invalid && LeaveType.touched"
+                        > 
+                        <span *ngIf="LeaveType.errors?.['required']"
+                        >Leave Type is required feild... 
+                        </span>
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formDate"><b>Form DAte</b></label>
+                        <input type="date"
+                        required
+                        [(ngModel)]="formDatevalue"
+                        #formDate="ngModel"
+                        name="formDate"
+                        class="form-control"
+                        >
+
+                        <strong class="text-danger"
+                        *ngIf="formDate.invalid && formDate.touched"
+                        >
+                        <span *ngIf="formDate.errors?.['required']">
+                            Employee Id is Required feild..
+                            </span>
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for=""><b>Todate</b></label>
+                        <input type="date"
+                        required
+                        [(ngModel)]="toDateValue"
+                        #todate="ngModel"
+                        class="form-control"
+                        name="todate"
+                        >
+
+                        <strong class="text-danger"
+                        *ngIf="todate.invalid && todate.touched"
+                        >
+                        <span *ngIf="todate.errors?.['required']"></span>
+                            Todaate is Required feild..
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Reason"><b>Reason</b></label>
+                        <textarea type="text"
+                        required
+                        name="Reason"
+                        ngModel
+                        #Reason="ngModel"
+                        required
+                        rows="4"
+                        minlength="20"
+                        class="form-control">
+                        </textarea>
+                        
+                        <strong class="text-danger"
+                        *ngIf="Reason.invalid && Reason.touched"
+                        ><span *ngIf="Reason.errors?.['required']">
+                          Reason is Required feild..    
+                    </span>
+                            
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="Reason.dirty && Reason.hasError('minlength')"
+                        > minLength is Required must  be 20 words</strong>
+                    </div>
+
+                    </form>
+                    <button 
+                    type="submit"
+                    (click)="onSubEmp(EmpForm)"
+                    [disabled]="EmpForm.invalid"
+                    class="btn btn-outline-primary btn-block">Submit Form</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
